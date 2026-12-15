@@ -1,0 +1,856 @@
+{
+  "model": "gemini-nano-banana-3",
+  "styles": {
+    "world": "Authentic 16-bit SNES-era pixel art, authored at exactly 320x180 native pixels and enlarged with nearest-neighbor so every native pixel is a crisp square block of identical size. Restrained 32-color palette, clean deliberate color clusters, crisp stepped contours, confident readable silhouettes, light from the upper left. Absolutely no anti-aliasing, gradients, blur, painterly texture, photographic detail, dithering noise or JPEG-like grain. No text, letters, logos, UI, borders, frames, characters, people or animals.",
+    "layer": "Authentic 16-bit SNES-era pixel art, authored at exactly 320x180 native pixels and enlarged with nearest-neighbor so every native pixel is a crisp square block of identical size. Restrained 32-color palette, clean deliberate color clusters, crisp stepped contours, confident readable silhouettes, light from the upper left. Absolutely no anti-aliasing, gradients, blur, painterly texture, photographic detail, dithering noise or JPEG-like grain. No text, letters, logos, UI, borders, frames, characters, people or animals. This is an isolated PARALLAX LAYER: every pixel that is not scenery must be perfectly flat solid pure magenta #FF00FF. Never use magenta, pink or purple-pink inside the scenery itself. No shadows, glow or haze on the magenta background.",
+    "sprite": "Polished original 16-bit SNES-era game sprite sheet. Each sprite is clean pixel art conceived at a tiny native size (16 to 48 native pixels across) and enlarged with nearest-neighbor so every native pixel is a crisp square block. One-native-pixel dark plum outline around each sprite, flat color clusters with 2-3 shade ramps, light from the upper left, cheerful family-friendly charm, strong readable silhouette. Absolutely no anti-aliasing, gradients, blur, painterly texture or dithering noise. Background behind and between every sprite is perfectly flat solid pure magenta #FF00FF; never use magenta inside sprites. No text, numbers, labels, grid lines, cell borders, drop shadows, cast shadows or ground patches.",
+    "tile": "A single square seamless tileable game texture swatch: 16-bit SNES-era pixel art authored at exactly 32x32 native pixels and enlarged with nearest-neighbor so every native pixel is a crisp square block. 6 to 10 colors, flat clusters, crisp edges, light from the upper left. The pattern must wrap perfectly: the left edge continues seamlessly into the right edge and the top into the bottom. Fill the whole square edge to edge with the material; no border, frame, vignette, perspective, text or objects.",
+    "top": "A single square game ground tile: 16-bit SNES-era pixel art authored at exactly 32x32 native pixels and enlarged with nearest-neighbor so every native pixel is a crisp square block. 8 to 12 colors, flat clusters, crisp edges, light from above. Seen exactly from the side like a platformer ground block. It must tile seamlessly LEFT-TO-RIGHT: the left edge continues perfectly into the right edge. The top quarter is the walkable surface lip, a bright continuous straight horizontal edge along the very top row; below it the body material fills the square to the bottom edge. No sky, no background, no border, no frame, no text, no objects.",
+    "creature": "Polished original 16-bit SNES-era game sprite sheet. Each sprite is clean pixel art conceived at a tiny native size (16 to 48 native pixels across) and enlarged with nearest-neighbor so every native pixel is a crisp square block. One-native-pixel dark plum outline around each sprite, flat color clusters with 2-3 shade ramps, light from the upper left, cheerful family-friendly charm, strong readable silhouette. Absolutely no anti-aliasing, gradients, blur, painterly texture or dithering noise. Background behind and between every sprite is perfectly flat solid pure magenta #FF00FF; never use magenta inside sprites. No text, numbers, labels, grid lines, cell borders, drop shadows, cast shadows or ground patches. This sheet is a 4-frame looping animation of ONE creature in a 2x2 grid of equal square cells (frames 1-4 read left to right, top to bottom). Identical character design, palette, size and ground baseline in every frame; only the pose changes.",
+    "character": "Polished original 16-bit SNES-era character sprite sheet for a cozy family arcade game. The attached image is the approved design reference for this exact character: keep the same face, hair, skin, colours and outfit so the person is clearly recognisable, but redraw them as cleaner, chunkier LOW-RESOLUTION pixel art designed to read at about 32x40 native pixels per person (40x40 for the dog) when enlarged with nearest-neighbor: slightly larger head than real proportions (adults about 3 heads tall, the child about 2.3 heads tall), big clear eyes, bold simple readable shapes, crisp one-native-pixel dark outline, flat 2-3 shade ramps, at most 16 colours. Absolutely no anti-aliasing, gradients, blur, painterly texture or dithering noise. Background behind and between all sprites is perfectly flat solid pure magenta #FF00FF; never use magenta or hot pink inside the character. No text, numbers, labels, grid lines, cell borders, cast shadows, ground patches, scenery or props unless a pose asks for one. Identical character scale in every cell; standing poses share one ground baseline."
+  },
+  "assets": [
+    {
+      "id": "summit-sky",
+      "style": "world",
+      "aspect": "16:9",
+      "prompt": "Cloudberry Climb, layer 1 of 3: fully opaque dramatic twilight mountain sky. Deep lavender to indigo bands, broad mint-green aurora ribbons curling across the upper half, distant rose-pink cloud banks low on the horizon, a few tiny restrained stars. Calm, uncluttered middle. Horizontally repeatable. No mountains, no ground."
+    },
+    {
+      "id": "summit-far",
+      "style": "layer",
+      "aspect": "16:9",
+      "prompt": "Cloudberry Climb, layer 2 of 3: a distant alpine range across the LOWER 55% of the image: layered jagged blue-violet snowy peaks, glacier ravines, and a magnificent brass-domed observatory on one far ridge with tiny warm windows and a little cable car line. Muted medium values, low contrast, cool blue-violet palette. The mountains touch the bottom edge across the full width. Upper 45% is entirely magenta. Horizontally repeatable."
+    },
+    {
+      "id": "summit-near",
+      "style": "layer",
+      "aspect": "16:9",
+      "prompt": "Cloudberry Climb, layer 3 of 3: nearer alpine foothills in the BOTTOM 35% only: frosted fir trees, snowy rocks, a cozy timber chalet with warm windows on the left, little expedition pennant flags, snowy terraces; a couple of taller fir trees rising at the far left and far right edges. Muted indigo and teal with small warm amber window accents. Scenery touches the bottom edge across the full width. Everything above is magenta. Horizontally repeatable."
+    },
+    {
+      "id": "meadow-sky",
+      "style": "world",
+      "aspect": "16:9",
+      "prompt": "Banana Meadows, layer 1 of 3: fully opaque sunny Mediterranean morning sky. Warm apricot sky with a small cream sun at upper right, two broad cream cloud banks with hard stepped pixel edges at left and right, very distant dusty-blue islands on the horizon and a turquoise sea with sparkle lines across the bottom quarter. Calm flat negative space in the upper middle. Horizontally repeatable."
+    },
+    {
+      "id": "meadow-far",
+      "style": "layer",
+      "aspect": "16:9",
+      "prompt": "Banana Meadows, layer 2 of 3: a distant Italian harbor town across the LOWER 50%: terracotta roofs, pastel stucco houses stepping up a green hillside, a slender bell tower, a stone wharf with little sailboats in turquoise water, cypress trees. Colorful but softened low-contrast mid values. Touches the bottom edge across the full width. Upper half entirely magenta. Horizontally repeatable."
+    },
+    {
+      "id": "meadow-near",
+      "style": "layer",
+      "aspect": "16:9",
+      "prompt": "Banana Meadows, layer 3 of 3: near coastal gardens in the BOTTOM 30% and at the far left and right edges: banana palms with big green leaves and yellow banana bunches, a striped market awning, wooden fruit crates, lemon trees, a stone terrace wall with flower pots, a vine-covered stucco wall rising at the far left edge. Touches the bottom edge across the full width. The central upper area is entirely magenta. Horizontally repeatable."
+    },
+    {
+      "id": "forest",
+      "style": "world",
+      "aspect": "16:9",
+      "prompt": "The Lantern Woods: overhead top-down 2D adventure background. An ancient amberwood forest seen from directly above: huge teal-green tree canopies and twisting roots framing the outermost edges, tiny treehouses with glowing amber windows linked by rope bridges along the top border, red-and-gold mushroom rings in the corners, mossy carved standing stones and a little picnic nook with tree-stump seats on the bottom edge. The central 80% is a calm, very low-contrast dark teal moss clearing with only sparse tiny grass tufts: no paths, props, roots or water in the center. Fully opaque."
+    },
+    {
+      "id": "rally",
+      "style": "world",
+      "aspect": "16:9",
+      "prompt": "Rainbow Rally: distant horizon panorama for a Mode-7 kart racer. An immense pale cornflower-blue sky fills the upper 68% with two elegant cream cloud banks. Along the BOTTOM 32% an intricate distant Riviera coastline: a small pastel seaside town with terracotta roofs, striped beach umbrellas, a white lighthouse, dark cypress trees, sailboat masts and lavender cliffs, sitting on a turquoise sea strip that meets the exact bottom edge. Everything is FAR away and small, an uninterrupted skyline across the full width. No road, track, ground or foreground. Horizontally repeatable, fully opaque."
+    },
+    {
+      "id": "bricks",
+      "style": "world",
+      "aspect": "16:9",
+      "prompt": "Starlight Bounce: brick-breaker background, a magnificent old celestial clockmaker's workshop. Deep navy, dusty plum and aged brass. Carved wooden shelves of star charts, books, telescopes and jars in the outer 11% at left and right, an intricate brass orrery with planets and clockwork arches across the top 12%, a workbench ledge with candles and tools along the bottom 9%. The central 78% is a very dark quiet matte blue-purple wall with only a faint broad astronomical circle engraved in it, extremely low contrast so bright bricks and a ball read clearly on top. Fully opaque."
+    },
+    {
+      "id": "garden",
+      "style": "world",
+      "aspect": "16:9",
+      "prompt": "Pocket Garden: overhead top-down background for a tile-pushing puzzle, Mamma's Glasshouse, a warm Italian botanical conservatory. The central 74% is a calm unobstructed pale warm sandstone floor seen from directly above, very low contrast and almost plain, no grid and no objects. Only around the outer edges: elegant white greenhouse ironwork and tall sage glass panes with hanging vines along the top 11%, potting benches, terracotta pots, lemon espalier, watering cans and seed trays in the far left and right 11%, gardening gloves and stacked wicker baskets along the bottom 8%. Warm peach, sage and ochre morning light. Fully opaque."
+    },
+    {
+      "id": "space",
+      "style": "world",
+      "aspect": "16:9",
+      "prompt": "Unicorns in Orbit: horizontal shooter background, the Peach-Ring Nebula, dreamy and family friendly. Broad dark indigo negative space across the middle 70% with only sparse tiny muted stars. A magnificent peach-and-coral ringed planet partly cropped in the upper RIGHT corner, angular lavender and violet nebula cloud banks hugging the top and bottom edges, a tiny orbital observatory with teal solar panels in the upper LEFT, one small faraway lilac moon low on the right. All bright detail confined to the edges. Fully opaque."
+    },
+    {
+      "id": "bubbles",
+      "style": "world",
+      "aspect": "16:9",
+      "prompt": "Bubble Rescue: side-view single-screen platform background, the Moonlit Soapworks, a magical old artisan soap factory at night. Two huge gothic arched windows on the left and right showing a moonlit canal town, aged copper pipes and valves climbing the walls, vaulted teal tiled ceiling with drying linens hanging across the top 12%, copper vats, soap molds and crates at the far left and right 9% and bottom 8%. The central 74% is a quiet dark desaturated blue-violet tiled wall, very low contrast, so bright characters, bubbles and platforms read clearly on top. No platforms or ledges. Fully opaque."
+    },
+    {
+      "id": "splash",
+      "style": "world",
+      "aspect": "16:9",
+      "prompt": "Splash Garden: overhead top-down background for a water-balloon maze, the Splash Courtyards, a sunny Mediterranean piazza seen from directly above. Charming pink stucco facades with green shutters, little balconies and hanging laundry along the top 10%, potted bougainvillea, cafe tables with umbrellas and lemon trees in the outermost 8% at left and right, a small blue-tiled fountain in one bottom corner and terracotta roof tiles along the bottom edge. The CENTER 80% is an empty, flat, very low-contrast pale sandy courtyard floor: no chairs, pots, shadows, water or obstacles. Fully opaque."
+    },
+    {
+      "id": "summit-ground",
+      "style": "top",
+      "aspect": "1:1",
+      "prompt": "Material: frozen alpine stone. Surface lip is fresh bright white snow with icy mint highlights and a few icicle drips just under the lip; body below is cool blue-slate rock with stepped cracks and frosty speckles. Palette: deep indigo, slate blue, teal-gray, mint, white."
+    },
+    {
+      "id": "summit-fill",
+      "style": "tile",
+      "aspect": "1:1",
+      "prompt": "Material: cool blue-slate mountain rock with stepped cracks, embedded pale ice crystals and frosty speckles. Deep indigo, slate blue, teal-gray, mint highlights. Medium-dark values."
+    },
+    {
+      "id": "meadow-ground",
+      "style": "top",
+      "aspect": "1:1",
+      "prompt": "Material: sunny Mediterranean earth. Surface lip is lush bright green grass with tiny yellow and white flowers and a jagged grass fringe hanging just under the lip; body below is warm terracotta-brown soil with small rounded pebbles and roots. Palette: dark plum-brown, terracotta, warm brown, grass greens, pale yellow."
+    },
+    {
+      "id": "meadow-fill",
+      "style": "tile",
+      "aspect": "1:1",
+      "prompt": "Material: warm terracotta-brown soil packed with small rounded pebbles, little roots and a few buried shells. Dark plum-brown, terracotta, warm sienna, a little ochre. Medium-dark values."
+    },
+    {
+      "id": "moss",
+      "style": "tile",
+      "aspect": "1:1",
+      "prompt": "Material: overhead view of soft forest moss with small clover clusters and tiny fern sprigs. Deep teal-green, emerald, muted sage, very low contrast so it stays calm underfoot."
+    },
+    {
+      "id": "root",
+      "style": "tile",
+      "aspect": "1:1",
+      "prompt": "Material: overhead view of a dense tangle of thick twisting tree roots and bark, deep brown and dark teal with mossy green tufts and a few tiny amber mushrooms. Medium-dark values, interlocking organic shapes."
+    },
+    {
+      "id": "objects-a",
+      "style": "sprite",
+      "aspect": "16:9",
+      "prompt": "Sheet of eight collectible and landmark props for a cozy family arcade.",
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "beacon: a glowing teal crystal on a little slate stone pedestal, a checkpoint marker",
+        "goal-flag: a tall slender golden flagpole with a waving rose-pink pennant and a small gold ball on top, planted in a tiny tuft",
+        "bananas: a bunch of three ripe yellow bananas with a brown stem",
+        "cottage: a cozy small family cottage with cream walls, red tiled roof, chimney, blue windows and a brown wooden door, front view",
+        "amber-lantern: a small brass hanging lantern with a glowing amber flame inside and a ring handle",
+        "woodland-key: an ornate old golden key with a round bow and leaf motif",
+        "root-gate: a locked wooden forest gate made of vertical branches wrapped in roots and leaves, with a brass lock plate, front view",
+        "shrine: a little stone forest shrine with a sloped slate roof and a glowing golden lantern window, front view"
+      ]
+    },
+    {
+      "id": "objects-b",
+      "style": "sprite",
+      "aspect": "16:9",
+      "prompt": "Sheet of eight garden, festival and workshop props.",
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "seedling-pot: a small terracotta pot with a tiny two-leaf green sprout",
+        "pink-pot: a terracotta flower pot with a blooming pink flower and leaves",
+        "gold-pot: a glazed golden-ochre flower pot with a bright yellow flower",
+        "hedge: a low rectangular trimmed green hedge block, wider than tall",
+        "festival-drum: a round red festival drum with cream drumhead and gold rims, front view",
+        "festival-lantern: a tall paper festival lantern, warm amber glow, dark wooden cap and tassel",
+        "brass-paddle: a wide flat horizontal brass-and-teal clockwork paddle bar, five times wider than tall, with rivets and small glowing end caps",
+        "clockwork-gem: a faceted sky-blue gem set in a tiny brass gear setting"
+      ]
+    },
+    {
+      "id": "objects-c",
+      "style": "sprite",
+      "aspect": "16:9",
+      "prompt": "Sheet of eight decorative plants and ornaments, each about as tall as a child.",
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "flora-palm: a small leaning coconut palm with a ringed brown trunk and bright green fronds",
+        "flora-olive: a round Mediterranean olive tree with a gnarled trunk and silvery green canopy",
+        "flora-crystal: a cluster of tall pale blue ice crystals growing from a snowy rock",
+        "flora-succulent: a chunky jade succulent plant in a terracotta pot",
+        "flora-lotus: a pink lotus blossom floating on round teal lily pads",
+        "flora-fern: a tall feathery green fern in a small mound",
+        "flora-gear: a large ornate brass clockwork cogwheel standing upright on a little base",
+        "flora-lantern: a wrought-iron garden lamp post with a glowing amber lantern"
+      ]
+    },
+    {
+      "id": "objects-d",
+      "style": "sprite",
+      "aspect": "16:9",
+      "prompt": "Sheet of eight keepsakes and gameplay props.",
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "keepsake-ribbon: a rose-pink ribbon bow",
+        "keepsake-seeds: a cream paper seed packet with a little green sprout illustration",
+        "keepsake-compass: a round brass explorer compass with a red needle",
+        "dog-biscuit: a bone-shaped golden dog biscuit, wider than tall",
+        "flower-spring: a big bouncy pink flower bloom sitting on a coiled green spring stem, a bounce pad",
+        "leaf-ferry: a long flat floating green leaf raft, five times wider than tall, side view, leaf veins on top",
+        "picnic-basket: a wicker picnic basket with a red-and-cream gingham cloth peeking out and a curved handle",
+        "keepsake-album: a closed teal photo album with a gold photo corner and a little sun drawing on the cover"
+      ]
+    },
+    {
+      "id": "objects-e",
+      "style": "sprite",
+      "aspect": "16:9",
+      "prompt": "Sheet of eight gameplay blocks and tiles.",
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "brick-amber: a glossy rectangular amber-orange jewel brick, three times wider than tall, bevelled cream highlight on top edge, darker bottom edge, a tiny cream star in the middle",
+        "brick-teal: the same glossy rectangular brick shape in teal-green with a tiny cream star",
+        "brick-cobalt: the same glossy rectangular brick shape in cobalt blue with a tiny cream star",
+        "splash-wall: a square stone garden pillar block seen from above, dusty jade-green capstone with slate sides, solid and heavy",
+        "splash-hedge: a square trimmed leafy green hedge cube seen from above, soft and breakable",
+        "splash-gate: a square stone fountain basin seen from above with a little blue water pool and golden rim",
+        "garden-wall: a square terracotta brick wall block seen from above with mortar lines and a little ivy",
+        "garden-target: a square flat sandstone floor plate seen from above with an engraved golden sun target"
+      ]
+    },
+    {
+      "id": "objects-f",
+      "style": "sprite",
+      "aspect": "3:2",
+      "prompt": "Sheet of six gameplay platforms and plants.",
+      "grid": [
+        3,
+        2
+      ],
+      "cells": [
+        "summit-ledge: a long thin floating ledge of snowy blue-slate stone, six times wider than tall, flat bright snowy top edge, a few icicles underneath",
+        "meadow-ledge: a long thin floating ledge of grassy terracotta earth, six times wider than tall, flat bright green grass top edge, soil and pebbles below",
+        "soap-ledge: a long thin floating ledge made of copper pipe and pale teal glazed tiles, six times wider than tall, flat bright top edge",
+        "flower-dry: a small drooping thirsty flower in a terracotta pot, dull mauve petals",
+        "flower-wet: the same flower in its terracotta pot fully bloomed, bright pink petals, sparkling water droplet",
+        "water-balloon: a round blue water balloon with a knotted top and a white shine spot"
+      ]
+    },
+    {
+      "id": "leaf-slime",
+      "style": "creature",
+      "aspect": "1:1",
+      "prompt": "Creature: leaf-slime, a cute round green jelly slime blob with a little two-leaf sprout on top, big friendly eyes and rosy cheeks, facing slightly right. Frames: 1 resting, 2 squashing down wide, 3 stretching up tall, 4 landing with a little wobble."
+    },
+    {
+      "id": "fern-spirit",
+      "style": "creature",
+      "aspect": "1:1",
+      "prompt": "Creature: fern-spirit, a tiny forest sprite with a round pale-green face, two big fern-leaf ears, little dark eyes, rosy cheeks and thin stick legs, facing slightly right. Frames: 1 standing, 2 left step, 3 standing with ears perked, 4 right step."
+    },
+    {
+      "id": "winged-unicorn",
+      "style": "creature",
+      "aspect": "1:1",
+      "prompt": "Creature: winged-unicorn, a friendly cream-white flying unicorn shown in side view facing RIGHT, pastel pink and lavender mane and tail, small golden horn, feathered white wings, wider than tall. Frames: 1 wings up, 2 wings level, 3 wings down, 4 wings level, legs tucked as it flies."
+    },
+    {
+      "id": "crystal-rock",
+      "style": "creature",
+      "aspect": "1:1",
+      "prompt": "Creature: crystal-rock, a round sky-blue pebble creature with small pale crystal shards on top, sleepy cute eyes, facing front. Frames: 1 idle, 2 slight sink, 3 blinking, 4 tiny happy smile."
+    },
+    {
+      "id": "moon-keeper",
+      "style": "creature",
+      "aspect": "1:1",
+      "prompt": "Creature: moon-keeper, a gentle boss: a big round floating periwinkle-blue jelly guardian shaped like a soft flying saucer, a dark visor band across its middle with two glowing pink eyes, small violet sparkles orbiting it, wider than tall. Frames: 1 eyes open, 2 bobbing up, 3 eyes narrowed, 4 eyes glowing white."
+    },
+    {
+      "id": "gaia-core",
+      "style": "character",
+      "character": "gaia",
+      "aspect": "4:5",
+      "references": [
+        "assets/characters/generated/gaia-v2.png"
+      ],
+      "prompt": "Character: Gaia, a five-year-old girl: loose chin-to-shoulder-length sandy blonde wavy hair swept aside, small RED headband, fair warm skin, blue-gray eyes, round cheeks; sky-blue and cream vertically striped sleeveless dress, little brown boots. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        4,
+        4
+      ],
+      "cells": [
+        "idle standing facing right, three-quarter side view",
+        "idle breathing, shoulders slightly lower",
+        "idle with eyes closed in a blink",
+        "idle glancing ahead, weight shifted",
+        "run: right foot contact, arms counter-swinging",
+        "run: down/passing pose",
+        "run: left foot contact",
+        "run: up/passing pose, both feet off the ground",
+        "crouch anticipation, knees bent",
+        "jump rising, knees tucked, arms up",
+        "falling, legs reaching down",
+        "low forward air dash, body horizontal",
+        "reaching forward holding a tiny golden star wand",
+        "wand extended far forward with a little sparkle",
+        "front-facing happy wave",
+        "front-facing arms-up victory bounce"
+      ]
+    },
+    {
+      "id": "gaia-directions",
+      "style": "character",
+      "character": "gaia",
+      "aspect": "16:9",
+      "references": [
+        "assets/characters/generated/gaia-v2.png"
+      ],
+      "prompt": "Character: Gaia, a five-year-old girl: loose chin-to-shoulder-length sandy blonde wavy hair swept aside, small RED headband, fair warm skin, blue-gray eyes, round cheeks; sky-blue and cream vertically striped sleeveless dress, little brown boots. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "REF standing facing right, neutral",
+        "facing DOWN toward viewer, neutral",
+        "facing DOWN walking, left foot forward",
+        "facing DOWN walking, right foot forward",
+        "REF standing facing right, neutral",
+        "facing UP away from viewer, back of head only, neutral",
+        "facing UP walking, left foot forward",
+        "facing UP walking, right foot forward"
+      ]
+    },
+    {
+      "id": "gaia-riders",
+      "style": "character",
+      "character": "gaia",
+      "aspect": "3:2",
+      "references": [
+        "assets/characters/generated/gaia-v2.png"
+      ],
+      "prompt": "Character: Gaia, a five-year-old girl: loose chin-to-shoulder-length sandy blonde wavy hair swept aside, small RED headband, fair warm skin, blue-gray eyes, round cheeks; sky-blue and cream vertically striped sleeveless dress, little brown boots. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        3,
+        2
+      ],
+      "cells": [
+        "REF standing facing right, neutral",
+        "SEATED facing right as if riding, knees bent, hands forward holding invisible reins, no mount drawn",
+        "seated leaning forward",
+        "seated leaning back",
+        "seated pointing a tiny golden star wand forward",
+        "REF standing facing right, neutral"
+      ]
+    },
+    {
+      "id": "gaia-actions",
+      "style": "character",
+      "character": "gaia",
+      "aspect": "3:2",
+      "references": [
+        "assets/characters/generated/gaia-v2.png"
+      ],
+      "prompt": "Character: Gaia, a five-year-old girl: loose chin-to-shoulder-length sandy blonde wavy hair swept aside, small RED headband, fair warm skin, blue-gray eyes, round cheeks; sky-blue and cream vertically striped sleeveless dress, little brown boots. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        3,
+        2
+      ],
+      "cells": [
+        "REF standing facing right, neutral",
+        "side view facing right PUSHING an invisible block with both hands, knees bent",
+        "facing DOWN pushing forward with both hands",
+        "facing UP pushing away, back view",
+        "facing DOWN both arms raised overhead palms up carrying an invisible bar, left foot forward",
+        "the same overhead carry pose, right foot forward"
+      ]
+    },
+    {
+      "id": "gaia-skills",
+      "style": "character",
+      "character": "gaia",
+      "aspect": "16:9",
+      "references": [
+        "assets/characters/generated/gaia-v2.png"
+      ],
+      "prompt": "Character: Gaia, a five-year-old girl: loose chin-to-shoulder-length sandy blonde wavy hair swept aside, small RED headband, fair warm skin, blue-gray eyes, round cheeks; sky-blue and cream vertically striped sleeveless dress, little brown boots. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "REF standing facing right, neutral",
+        "facing DOWN wand-cast anticipation, tiny golden star wand at chest",
+        "facing DOWN wand thrust toward viewer",
+        "facing UP wand-cast anticipation, back view",
+        "facing UP wand thrust away, back view",
+        "side view facing right CLINGING to an invisible wall, hands high, knees bent, feet braced",
+        "side view facing right sliding down an invisible wall, one leg extended down",
+        "REF standing facing right, neutral"
+      ]
+    },
+    {
+      "id": "gaia-kart",
+      "style": "character",
+      "character": "gaia",
+      "aspect": "1:1",
+      "references": [
+        "assets/characters/generated/gaia-v2.png",
+        "assets/characters/generated/karts-rear-v3.png"
+      ],
+      "prompt": "Character: Gaia, a five-year-old girl: loose chin-to-shoulder-length sandy blonde wavy hair swept aside, small RED headband, fair warm skin, blue-gray eyes, round cheeks; sky-blue and cream vertically striped sleeveless dress, little brown boots. Driving a sky-blue and cream kart with a little gold star on the rear bumper in a family Mode-7 kart racer. Every sprite is viewed FROM BEHIND, driving AWAY from the camera, slightly elevated rear view: back of head and shoulders, seat, rear bumper, two chunky rear tyres and twin exhausts; no face except a tiny side profile in turns. Kart and driver together fill each cell like a compact 32x40 sprite. The second attached image shows the previous kart designs for colour reference only.",
+      "grid": [
+        2,
+        2
+      ],
+      "cells": [
+        "driving straight",
+        "steering left, kart turned slightly left",
+        "steering right, kart turned slightly right",
+        "driving straight boosting, two short bright golden exhaust flames below the rear bumper"
+      ]
+    },
+    {
+      "id": "bean-core",
+      "style": "character",
+      "character": "bean",
+      "aspect": "4:3",
+      "references": [
+        "assets/characters/generated/bean-v2.png"
+      ],
+      "prompt": "Character: Bean, the family's Italian greyhound: very slender russet-fawn body, deep chest, tucked waist, long delicate legs, thin curved tail, folded ears, broad WHITE throat and chest bib, white paws, pale muzzle, black nose, dark eyes, narrow black collar with a small brass buckle. Natural dog anatomy, never human limbs. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        4,
+        4
+      ],
+      "cells": [
+        "alert stand facing right",
+        "relaxed stand",
+        "inquisitive head tilt",
+        "ear twitch, tail lifted",
+        "gallop: full extension",
+        "gallop: front-foot contact",
+        "gallop: compressed gathering",
+        "gallop: airborne tucked",
+        "sniffing, nose down",
+        "sniffing, one paw forward",
+        "curious, ears lifted",
+        "play bow, front legs down, bottom up",
+        "jump takeoff",
+        "stretching airborne leap",
+        "landing, front legs reaching",
+        "happy seated pose"
+      ]
+    },
+    {
+      "id": "bean-directions",
+      "style": "character",
+      "character": "bean",
+      "aspect": "16:9",
+      "references": [
+        "assets/characters/generated/bean-v2.png"
+      ],
+      "prompt": "Character: Bean, the family's Italian greyhound: very slender russet-fawn body, deep chest, tucked waist, long delicate legs, thin curved tail, folded ears, broad WHITE throat and chest bib, white paws, pale muzzle, black nose, dark eyes, narrow black collar with a small brass buckle. Natural dog anatomy, never human limbs. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "REF alert stand facing right",
+        "facing DOWN toward viewer, standing",
+        "facing DOWN trotting, left paw forward",
+        "facing DOWN trotting, right paw forward",
+        "REF alert stand facing right",
+        "facing UP away from viewer, standing",
+        "facing UP trotting, left paw forward",
+        "facing UP trotting, right paw forward"
+      ]
+    },
+    {
+      "id": "bean-riders",
+      "style": "character",
+      "character": "bean",
+      "aspect": "3:2",
+      "references": [
+        "assets/characters/generated/bean-v2.png"
+      ],
+      "prompt": "Character: Bean, the family's Italian greyhound: very slender russet-fawn body, deep chest, tucked waist, long delicate legs, thin curved tail, folded ears, broad WHITE throat and chest bib, white paws, pale muzzle, black nose, dark eyes, narrow black collar with a small brass buckle. Natural dog anatomy, never human limbs. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        3,
+        2
+      ],
+      "cells": [
+        "REF alert stand facing right",
+        "sitting on haunches facing right as if riding, paws braced",
+        "sitting leaning forward, nose out",
+        "sitting leaning back, ears up",
+        "sitting, ears perked, alert",
+        "REF alert stand facing right"
+      ]
+    },
+    {
+      "id": "bean-actions",
+      "style": "character",
+      "character": "bean",
+      "aspect": "3:2",
+      "references": [
+        "assets/characters/generated/bean-v2.png"
+      ],
+      "prompt": "Character: Bean, the family's Italian greyhound: very slender russet-fawn body, deep chest, tucked waist, long delicate legs, thin curved tail, folded ears, broad WHITE throat and chest bib, white paws, pale muzzle, black nose, dark eyes, narrow black collar with a small brass buckle. Natural dog anatomy, never human limbs. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        3,
+        2
+      ],
+      "cells": [
+        "REF alert stand facing right",
+        "side view facing right nudging forward with nose and paw",
+        "facing DOWN nudging, one paw forward",
+        "facing UP nudging away, back view",
+        "facing DOWN looking up, left paw raised",
+        "facing DOWN looking up, right paw raised"
+      ]
+    },
+    {
+      "id": "bean-skills",
+      "style": "character",
+      "character": "bean",
+      "aspect": "16:9",
+      "references": [
+        "assets/characters/generated/bean-v2.png"
+      ],
+      "prompt": "Character: Bean, the family's Italian greyhound: very slender russet-fawn body, deep chest, tucked waist, long delicate legs, thin curved tail, folded ears, broad WHITE throat and chest bib, white paws, pale muzzle, black nose, dark eyes, narrow black collar with a small brass buckle. Natural dog anatomy, never human limbs. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "REF alert stand facing right",
+        "facing DOWN alert ready",
+        "facing DOWN playful, nose forward",
+        "facing UP ready, back view",
+        "facing UP ears raised, nose away",
+        "side view facing right, front paws high braced against an invisible wall, hind legs tucked",
+        "side view facing right, front paws lower, hind legs extending",
+        "REF alert stand facing right"
+      ]
+    },
+    {
+      "id": "bean-kart",
+      "style": "character",
+      "character": "bean",
+      "aspect": "1:1",
+      "references": [
+        "assets/characters/generated/bean-v2.png",
+        "assets/characters/generated/karts-rear-v3.png"
+      ],
+      "prompt": "Character: Bean, the family's Italian greyhound: very slender russet-fawn body, deep chest, tucked waist, long delicate legs, thin curved tail, folded ears, broad WHITE throat and chest bib, white paws, pale muzzle, black nose, dark eyes, narrow black collar with a small brass buckle. Natural dog anatomy, never human limbs. Driving a small teal and cream kart, the dog sitting upright so the back of the dog's head and folded ears show in a family Mode-7 kart racer. Every sprite is viewed FROM BEHIND, driving AWAY from the camera, slightly elevated rear view: back of head and shoulders, seat, rear bumper, two chunky rear tyres and twin exhausts; no face except a tiny side profile in turns. Kart and driver together fill each cell like a compact 32x40 sprite. The second attached image shows the previous kart designs for colour reference only.",
+      "grid": [
+        2,
+        2
+      ],
+      "cells": [
+        "driving straight",
+        "steering left, kart turned slightly left",
+        "steering right, kart turned slightly right",
+        "driving straight boosting, two short bright golden exhaust flames below the rear bumper"
+      ]
+    },
+    {
+      "id": "nur-core",
+      "style": "character",
+      "character": "nur",
+      "aspect": "4:5",
+      "references": [
+        "assets/characters/generated/nur-v2.png"
+      ],
+      "prompt": "Character: Nur, the mother: straight dark brown nearly black chin-length bob tucked behind one ear, side part, expressive dark brows, warm light olive skin, small white drop earrings, friendly smile; cream blouse with thin blue vertical stripes, navy trousers, brown boots. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        4,
+        4
+      ],
+      "cells": [
+        "idle standing facing right, three-quarter side view",
+        "idle breathing, shoulders slightly lower",
+        "idle with eyes closed in a blink",
+        "idle glancing ahead, weight shifted",
+        "run: right foot contact, arms counter-swinging",
+        "run: down/passing pose",
+        "run: left foot contact",
+        "run: up/passing pose, both feet off the ground",
+        "crouch anticipation, knees bent",
+        "jump rising, knees tucked, arms up",
+        "falling, legs reaching down",
+        "low forward air dash, body horizontal",
+        "reaching forward holding a tiny golden star wand",
+        "wand extended far forward with a little sparkle",
+        "front-facing happy wave",
+        "front-facing arms-up victory bounce"
+      ]
+    },
+    {
+      "id": "nur-directions",
+      "style": "character",
+      "character": "nur",
+      "aspect": "16:9",
+      "references": [
+        "assets/characters/generated/nur-v2.png"
+      ],
+      "prompt": "Character: Nur, the mother: straight dark brown nearly black chin-length bob tucked behind one ear, side part, expressive dark brows, warm light olive skin, small white drop earrings, friendly smile; cream blouse with thin blue vertical stripes, navy trousers, brown boots. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "REF standing facing right, neutral",
+        "facing DOWN toward viewer, neutral",
+        "facing DOWN walking, left foot forward",
+        "facing DOWN walking, right foot forward",
+        "REF standing facing right, neutral",
+        "facing UP away from viewer, back of head only, neutral",
+        "facing UP walking, left foot forward",
+        "facing UP walking, right foot forward"
+      ]
+    },
+    {
+      "id": "nur-riders",
+      "style": "character",
+      "character": "nur",
+      "aspect": "3:2",
+      "references": [
+        "assets/characters/generated/nur-v2.png"
+      ],
+      "prompt": "Character: Nur, the mother: straight dark brown nearly black chin-length bob tucked behind one ear, side part, expressive dark brows, warm light olive skin, small white drop earrings, friendly smile; cream blouse with thin blue vertical stripes, navy trousers, brown boots. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        3,
+        2
+      ],
+      "cells": [
+        "REF standing facing right, neutral",
+        "SEATED facing right as if riding, knees bent, hands forward holding invisible reins, no mount drawn",
+        "seated leaning forward",
+        "seated leaning back",
+        "seated pointing a tiny golden star wand forward",
+        "REF standing facing right, neutral"
+      ]
+    },
+    {
+      "id": "nur-actions",
+      "style": "character",
+      "character": "nur",
+      "aspect": "3:2",
+      "references": [
+        "assets/characters/generated/nur-v2.png"
+      ],
+      "prompt": "Character: Nur, the mother: straight dark brown nearly black chin-length bob tucked behind one ear, side part, expressive dark brows, warm light olive skin, small white drop earrings, friendly smile; cream blouse with thin blue vertical stripes, navy trousers, brown boots. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        3,
+        2
+      ],
+      "cells": [
+        "REF standing facing right, neutral",
+        "side view facing right PUSHING an invisible block with both hands, knees bent",
+        "facing DOWN pushing forward with both hands",
+        "facing UP pushing away, back view",
+        "facing DOWN both arms raised overhead palms up carrying an invisible bar, left foot forward",
+        "the same overhead carry pose, right foot forward"
+      ]
+    },
+    {
+      "id": "nur-skills",
+      "style": "character",
+      "character": "nur",
+      "aspect": "16:9",
+      "references": [
+        "assets/characters/generated/nur-v2.png"
+      ],
+      "prompt": "Character: Nur, the mother: straight dark brown nearly black chin-length bob tucked behind one ear, side part, expressive dark brows, warm light olive skin, small white drop earrings, friendly smile; cream blouse with thin blue vertical stripes, navy trousers, brown boots. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "REF standing facing right, neutral",
+        "facing DOWN wand-cast anticipation, tiny golden star wand at chest",
+        "facing DOWN wand thrust toward viewer",
+        "facing UP wand-cast anticipation, back view",
+        "facing UP wand thrust away, back view",
+        "side view facing right CLINGING to an invisible wall, hands high, knees bent, feet braced",
+        "side view facing right sliding down an invisible wall, one leg extended down",
+        "REF standing facing right, neutral"
+      ]
+    },
+    {
+      "id": "nur-kart",
+      "style": "character",
+      "character": "nur",
+      "aspect": "1:1",
+      "references": [
+        "assets/characters/generated/nur-v2.png",
+        "assets/characters/generated/karts-rear-v3.png"
+      ],
+      "prompt": "Character: Nur, the mother: straight dark brown nearly black chin-length bob tucked behind one ear, side part, expressive dark brows, warm light olive skin, small white drop earrings, friendly smile; cream blouse with thin blue vertical stripes, navy trousers, brown boots. Driving a plum and cream kart in a family Mode-7 kart racer. Every sprite is viewed FROM BEHIND, driving AWAY from the camera, slightly elevated rear view: back of head and shoulders, seat, rear bumper, two chunky rear tyres and twin exhausts; no face except a tiny side profile in turns. Kart and driver together fill each cell like a compact 32x40 sprite. The second attached image shows the previous kart designs for colour reference only.",
+      "grid": [
+        2,
+        2
+      ],
+      "cells": [
+        "driving straight",
+        "steering left, kart turned slightly left",
+        "steering right, kart turned slightly right",
+        "driving straight boosting, two short bright golden exhaust flames below the rear bumper"
+      ]
+    },
+    {
+      "id": "arnaud-core",
+      "style": "character",
+      "character": "arnaud",
+      "aspect": "4:5",
+      "references": [
+        "assets/characters/generated/arnaud-v2.png"
+      ],
+      "prompt": "Character: Arnaud, the father: tousled wavy dark brown hair with volume on top, thick dark eyebrows, short dark beard and moustache, warm light olive skin, friendly smile; navy blue button-up shirt, blue-gray trousers, brown shoes. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        4,
+        4
+      ],
+      "cells": [
+        "idle standing facing right, three-quarter side view",
+        "idle breathing, shoulders slightly lower",
+        "idle with eyes closed in a blink",
+        "idle glancing ahead, weight shifted",
+        "run: right foot contact, arms counter-swinging",
+        "run: down/passing pose",
+        "run: left foot contact",
+        "run: up/passing pose, both feet off the ground",
+        "crouch anticipation, knees bent",
+        "jump rising, knees tucked, arms up",
+        "falling, legs reaching down",
+        "low forward air dash, body horizontal",
+        "reaching forward holding a tiny golden star wand",
+        "wand extended far forward with a little sparkle",
+        "front-facing happy wave",
+        "front-facing arms-up victory bounce"
+      ]
+    },
+    {
+      "id": "arnaud-directions",
+      "style": "character",
+      "character": "arnaud",
+      "aspect": "16:9",
+      "references": [
+        "assets/characters/generated/arnaud-v2.png"
+      ],
+      "prompt": "Character: Arnaud, the father: tousled wavy dark brown hair with volume on top, thick dark eyebrows, short dark beard and moustache, warm light olive skin, friendly smile; navy blue button-up shirt, blue-gray trousers, brown shoes. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "REF standing facing right, neutral",
+        "facing DOWN toward viewer, neutral",
+        "facing DOWN walking, left foot forward",
+        "facing DOWN walking, right foot forward",
+        "REF standing facing right, neutral",
+        "facing UP away from viewer, back of head only, neutral",
+        "facing UP walking, left foot forward",
+        "facing UP walking, right foot forward"
+      ]
+    },
+    {
+      "id": "arnaud-riders",
+      "style": "character",
+      "character": "arnaud",
+      "aspect": "3:2",
+      "references": [
+        "assets/characters/generated/arnaud-v2.png"
+      ],
+      "prompt": "Character: Arnaud, the father: tousled wavy dark brown hair with volume on top, thick dark eyebrows, short dark beard and moustache, warm light olive skin, friendly smile; navy blue button-up shirt, blue-gray trousers, brown shoes. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        3,
+        2
+      ],
+      "cells": [
+        "REF standing facing right, neutral",
+        "SEATED facing right as if riding, knees bent, hands forward holding invisible reins, no mount drawn",
+        "seated leaning forward",
+        "seated leaning back",
+        "seated pointing a tiny golden star wand forward",
+        "REF standing facing right, neutral"
+      ]
+    },
+    {
+      "id": "arnaud-actions",
+      "style": "character",
+      "character": "arnaud",
+      "aspect": "3:2",
+      "references": [
+        "assets/characters/generated/arnaud-v2.png"
+      ],
+      "prompt": "Character: Arnaud, the father: tousled wavy dark brown hair with volume on top, thick dark eyebrows, short dark beard and moustache, warm light olive skin, friendly smile; navy blue button-up shirt, blue-gray trousers, brown shoes. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        3,
+        2
+      ],
+      "cells": [
+        "REF standing facing right, neutral",
+        "side view facing right PUSHING an invisible block with both hands, knees bent",
+        "facing DOWN pushing forward with both hands",
+        "facing UP pushing away, back view",
+        "facing DOWN both arms raised overhead palms up carrying an invisible bar, left foot forward",
+        "the same overhead carry pose, right foot forward"
+      ]
+    },
+    {
+      "id": "arnaud-skills",
+      "style": "character",
+      "character": "arnaud",
+      "aspect": "16:9",
+      "references": [
+        "assets/characters/generated/arnaud-v2.png"
+      ],
+      "prompt": "Character: Arnaud, the father: tousled wavy dark brown hair with volume on top, thick dark eyebrows, short dark beard and moustache, warm light olive skin, friendly smile; navy blue button-up shirt, blue-gray trousers, brown shoes. Poses marked REF are plain reference poses used to keep scale consistent.",
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "REF standing facing right, neutral",
+        "facing DOWN wand-cast anticipation, tiny golden star wand at chest",
+        "facing DOWN wand thrust toward viewer",
+        "facing UP wand-cast anticipation, back view",
+        "facing UP wand thrust away, back view",
+        "side view facing right CLINGING to an invisible wall, hands high, knees bent, feet braced",
+        "side view facing right sliding down an invisible wall, one leg extended down",
+        "REF standing facing right, neutral"
+      ]
+    },
+    {
+      "id": "arnaud-kart",
+      "style": "character",
+      "character": "arnaud",
+      "aspect": "1:1",
+      "references": [
+        "assets/characters/generated/arnaud-v2.png",
+        "assets/characters/generated/karts-rear-v3.png"
+      ],
+      "prompt": "Character: Arnaud, the father: tousled wavy dark brown hair with volume on top, thick dark eyebrows, short dark beard and moustache, warm light olive skin, friendly smile; navy blue button-up shirt, blue-gray trousers, brown shoes. Driving a navy and gold kart in a family Mode-7 kart racer. Every sprite is viewed FROM BEHIND, driving AWAY from the camera, slightly elevated rear view: back of head and shoulders, seat, rear bumper, two chunky rear tyres and twin exhausts; no face except a tiny side profile in turns. Kart and driver together fill each cell like a compact 32x40 sprite. The second attached image shows the previous kart designs for colour reference only.",
+      "grid": [
+        2,
+        2
+      ],
+      "cells": [
+        "driving straight",
+        "steering left, kart turned slightly left",
+        "steering right, kart turned slightly right",
+        "driving straight boosting, two short bright golden exhaust flames below the rear bumper"
+      ]
+    }
+  ]
+}

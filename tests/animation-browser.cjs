@@ -113,12 +113,14 @@ const assert = require("node:assert/strict");
   assert.deepEqual(
     [...new Set(assets)].sort(),
     [
-      "/art/generated-family/atlas-v1.png",
+      "/art/generated-family/atlas-v2.png",
       "/art/generated-family/manifest.json",
-      "/art/generated-worlds/atlas-v1.png",
+      "/art/generated-sprites/atlas-v1.png",
+      "/art/generated-sprites/manifest.json",
+      "/art/generated-worlds/atlas-v2.png",
       "/art/generated-worlds/manifest.json",
     ],
-    "runtime loads the restored family atlas",
+    "runtime loads the family, sprite and world atlases",
   );
   await page.locator('[data-game="summit"]').click();
   await page.locator("#overlay-action").click();

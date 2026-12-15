@@ -119,6 +119,7 @@ const { chromium } = require("playwright"),
     );
     assert.equal(Object.keys(progress).length, 3);
     await page.reload();
+    await page.waitForFunction(() => window.arcade);
     assert.equal(
       Object.keys(
         await page.evaluate(() => window.arcade.snapshot().levelRecords.bricks),

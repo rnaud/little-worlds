@@ -29,7 +29,8 @@ const { chromium } = require("playwright"),
       state.characterArtwork.authored,
       "image-generated-sprite-sheets",
     );
-    assert.equal(state.objectArtwork.authored, "native-pixel-stencils");
+    assert.equal(state.objectArtwork.authored, "image-generated-sprites");
+    assert.equal(state.creatureArtwork.authored, "image-generated-sprites");
     assert.equal(state.artwork.authored, "image-generated-pixel-worlds");
     assert.equal(
       art.length,

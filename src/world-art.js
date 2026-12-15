@@ -1,6 +1,7 @@
 import { assetPath } from "./asset-path.js";
 import { nativeScene, nativeLayers } from "./native-scenes.js";
 import { partyBackground } from "./party-art.js";
+import { generatedSprite } from "./generated-sprites.js";
 export const PARALLAX_KEYS = [
   "summit-sky",
   "summit-far",
@@ -185,6 +186,9 @@ export function worldCover(id) {
   return c;
 }
 export function worldTile(id) {
+  // Generated 32x32 terrain (forest moss and roots) replaces the stencils.
+  const generated = generatedSprite("tiles", id);
+  if (generated) return generated;
   if (id.endsWith("-body")) {
     if (tiles.has(id)) return tiles.get(id);
     const base = id.slice(0, -5),

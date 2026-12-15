@@ -4,6 +4,7 @@ import { sprite, tile } from "./pixels.js";
 import { characterVariant, kartVariant } from "./characters.js";
 import { creatureVariant } from "./creatures.js";
 import { objectVariant, objectFrame } from "./objects.js";
+import { generatedSprite, sliceSprite } from "./generated-sprites.js";
 import { drawNativeStar } from "./native-effects.js";
 import { drawHudIcon } from "./native-hud.js";
 import { drawingCanvas } from "./native-actors.js";
@@ -17,6 +18,33 @@ import {
   WORLDS,
   parallaxLayers,
 } from "./world-art.js";
+// Generated platforms: a grassy/snowy surface lip from the top tile over a
+// seamless fill tile. Thin ledges keep only the lip's first rows so the
+// walkable edge stays bright against a dark body, with shaded ends.
+function generatedPlatform(ctx, kind, width, height) {
+  if (!["summit", "meadow"].includes(kind)) return false;
+  const top = generatedSprite("tiles", kind + "-ground"),
+    fill = generatedSprite("tiles", kind + "-fill");
+  if (!top || !fill) return false;
+  const lip = height <= 12 ? 3 : top.height,
+    dark = kind === "summit" ? "#1d2440" : "#3b2333";
+  for (let y = lip; y < height; y += fill.height)
+    for (let x = 0; x < width; x += fill.width) ctx.drawImage(fill, x, y);
+  for (let x = 0; x < width; x += top.width)
+    ctx.drawImage(top, 0, 0, top.width, lip, x, 0, top.width, lip);
+  ctx.fillStyle = dark;
+  ctx.globalAlpha = 0.5;
+  ctx.fillRect(1, 2, 1, height - 2);
+  ctx.fillRect(width - 2, 2, 1, height - 2);
+  if (height <= 12) ctx.fillRect(1, height - 2, width - 2, 1);
+  ctx.globalAlpha = 1;
+  ctx.fillRect(0, 2, 1, height - 3);
+  ctx.fillRect(width - 1, 2, 1, height - 3);
+  if (height <= 12) ctx.fillRect(1, height - 1, width - 2, 1);
+  ctx.clearRect(0, 0, 1, 2);
+  ctx.clearRect(width - 1, 0, 1, 2);
+  return true;
+}
 const palette = {
   "#d6dfec": "#7794d8",
   "#dce8c9": "#7aafd7",
@@ -367,6 +395,10 @@ export class Painter {
   cloud(x, y, s = 1) {
     this.sprite("cloud", x, y - 12 * s, 2 * s);
   }
+  // True when the generated sprite atlas supplies this object.
+  hasArt(id) {
+    return !!generatedSprite("objects", id);
+  }
   object(id, x, y, size = 1, alpha = 1) {
     const canvas = objectVariant(id, size);
     if (!canvas) return this.shape("diamond", x, y, 30, 36, "#ffdc83");
@@ -541,6 +573,21 @@ export class Painter {
       canvas.width = width;
       canvas.height = height;
       const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      if (generatedPlatform(ctx, kind, width, height)) {
+        this.texture(key, canvas);
+        return this.shape(
+          "rect",
+          x,
+          y,
+          width * 3,
+          height * 3,
+          "#ffffff",
+          0,
+          1,
+          this.textures.get(key),
+        );
+      }
       const colors =
         kind === "summit"
           ? ["#2b3a55", "#49627b", "#90bebf", "#edf7eb"]
@@ -592,8 +639,9 @@ export class Painter {
       c.height = height;
       const ctx = c.getContext("2d");
       ctx.imageSmoothingEnabled = false;
-      for (let yy = 0; yy < height; yy += 16)
-        for (let xx = 0; xx < width; xx += 16)
+      const step = (worldTile(kind) || tile(kind)).width;
+      for (let yy = 0; yy < height; yy += step)
+        for (let xx = 0; xx < width; xx += step)
           ctx.drawImage(
             worldTile(
               yy > 0 && ["frost", "coral"].includes(kind)

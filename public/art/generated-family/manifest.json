@@ -1,7 +1,5 @@
 {
-  "version": 1,
-  "image": "atlas-v1.png",
-  "sourceCommit": "3b27527",
+  "version": 2,
   "groups": {
     "characters": {
       "gaia": [
@@ -1007,5 +1005,7 @@
         }
       ]
     }
-  }
+  },
+  "image": "atlas-v2.png",
+  "source": "assets/generated-v2 (gemini-nano-banana-3)"
 }

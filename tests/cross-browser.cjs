@@ -21,16 +21,16 @@ const assert = require("node:assert/strict");
         () => window.arcade?.snapshot().characterArtwork.loaded,
       );
       const art = await page.evaluate(() => window.arcade.snapshot());
-      for (const key of [
-        "artwork",
-        "characterArtwork",
-        "creatureArtwork",
-        "objectArtwork",
+      for (const [key, authored] of [
+        ["artwork", "image-generated-pixel-worlds"],
+        ["characterArtwork", "image-generated-sprite-sheets"],
+        ["creatureArtwork", "image-generated-sprites"],
+        ["objectArtwork", "image-generated-sprites"],
       ])
         assert.equal(
           art[key].authored,
-          "native-pixel-stencils",
-          `${name} ${key} uses native drawings`,
+          authored,
+          `${name} ${key} uses the generated atlases`,
         );
       for (const id of [
         "summit",

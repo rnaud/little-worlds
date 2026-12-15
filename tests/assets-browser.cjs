@@ -9,7 +9,7 @@ const assert = require("node:assert/strict");
   });
   const reports = [];
   try {
-    for (const failure of ["atlas", "worlds", "all-art"]) {
+    for (const failure of ["atlas", "worlds", "sprites", "all-art"]) {
       const page = await browser.newPage(),
         errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
@@ -18,15 +18,27 @@ const assert = require("node:assert/strict");
           ? "**/art/generated-family/**"
           : failure === "worlds"
             ? "**/art/generated-worlds/**"
-            : "**/art/**",
+            : failure === "sprites"
+              ? "**/art/generated-sprites/**"
+              : "**/art/**",
         (route) => route.abort(),
       );
       await page.goto(process.env.ARCADE_URL || "http://127.0.0.1:5174");
       await page.waitForFunction(() => window.arcade);
       const art = await page.evaluate(() => window.arcade.snapshot());
       assert.equal(art.characterArtwork.loaded, true);
-      assert.equal(art.characterArtwork.prepared, failure === "worlds");
-      assert.equal(art.artwork.prepared, failure === "atlas");
+      assert.equal(
+        art.characterArtwork.prepared,
+        failure === "worlds" || failure === "sprites",
+      );
+      assert.equal(
+        art.artwork.prepared,
+        ["atlas", "sprites"].includes(failure),
+      );
+      assert.equal(
+        art.objectArtwork.prepared,
+        ["atlas", "worlds"].includes(failure),
+      );
       for (const id of [
         "summit",
         "meadow",

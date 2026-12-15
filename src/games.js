@@ -1170,8 +1170,15 @@ export class Bricks extends World {
     p.rect(918, 290, 4, 470, "#d7aa65");
     p.prop("gear", 60, 480);
     p.prop("gear", 900, 480);
+    const brickArt = ["brick-amber", "brick-teal", "brick-cobalt"];
     for (const b of this.bricks)
-      if (b.alive) {
+      if (b.alive && p.hasArt(brickArt[b.row])) {
+        p.rect(b.x, b.y + 4, b.w - 6, b.h, "#1b1730", 0, 0.5);
+        p.object(brickArt[b.row], b.x, b.y, {
+          width: Math.round(b.w / 3),
+          height: Math.round(b.h / 3) + 1,
+        });
+      } else if (b.alive) {
         p.rect(b.x, b.y + 4, b.w, b.h, "#555d80");
         p.rect(b.x, b.y, b.w, b.h, ["#dc9460", "#409d98", "#4d6dae"][b.row]);
         p.rect(b.x, b.y - b.h / 2 + 3, b.w - 6, 3, "#ffefd2");
@@ -1382,16 +1389,21 @@ export class Garden extends World {
           size - 3,
           wall ? "#915d54" : (x + y) % 2 ? "#dfc09b" : "#d2b38f",
         );
-        if (wall) {
-          p.terrain(px, py, size - 3, size - 3, "terracotta");
-        }
+        if (wall && p.hasArt("garden-wall"))
+          p.object("garden-wall", px, py, { width: 17, height: 17 });
+        else if (wall) p.terrain(px, py, size - 3, size - 3, "terracotta");
       }
     for (const t of this.targets) {
       const x = ox + t.x * size,
         y = oy + t.y * size;
       const filled = this.boxes.some((b) => b.x === t.x && b.y === t.y);
-      p.rect(x, y, 45, 45, filled ? "#67b483" : "#cc9c99");
-      p.star(x, y, 14, "#f4ddbd");
+      if (p.hasArt("garden-target")) {
+        p.object("garden-target", x, y);
+        if (filled) p.rect(x, y, 45, 45, "#67b483", 0, 0.55);
+      } else {
+        p.rect(x, y, 45, 45, filled ? "#67b483" : "#cc9c99");
+        p.star(x, y, 14, "#f4ddbd");
+      }
     }
     const actors = this.boxes.map((b, index) => {
       const x = ox + this.renderBoxes[index].x * size,

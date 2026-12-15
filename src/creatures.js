@@ -1,5 +1,6 @@
 import { drawNativeCreature } from "./native-creatures.js";
 import { drawingCanvas } from "./native-actors.js";
+import { generatedFrames, loadGeneratedSprites } from "./generated-sprites.js";
 export const CREATURE_IDS = [
   "leaf-slime",
   "fern-spirit",
@@ -29,6 +30,16 @@ export async function loadCreatureArt() {
         drawingCanvas(drawNativeCreature(id, n, true)),
       ),
     );
+  }
+  creatureArtStatus.authored = "native-pixel-stencils";
+  if (await loadGeneratedSprites()) {
+    for (const id of CREATURE_IDS) {
+      const large = generatedFrames("creatures", id),
+        small = generatedFrames("creaturesSmall", id);
+      if (large?.length === 4) sheets.set(id, large);
+      if (small?.length === 4) smallSheets.set(id, small);
+    }
+    creatureArtStatus.authored = "image-generated-sprites";
   }
   creatureArtStatus.loaded = true;
   creatureArtStatus.frames = CREATURE_IDS.length * 4;

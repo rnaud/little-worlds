@@ -9,7 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test tests/arcade.test.js tests/animation.test.js tests/progression.test.js tests/records.test.js tests/native-art.test.js tests/party-games.test.js && node tests/game.cjs",
     "test:browser": "node --require ./tests/background-browser.cjs tests/browser-smoke.cjs",
-    "format": "prettier --write src index.html sprite-lab.html vite.config.js tests/*.js tests/*.cjs README.md package.json .github/workflows/*.yml",
+    "format": "prettier --write src index.html sprite-lab.html vite.config.js tools/*.mjs tools/*.cjs tests/*.js tests/*.cjs README.md package.json .github/workflows/*.yml",
     "test:pixels": "node --require ./tests/background-browser.cjs tests/pixel-grid.cjs",
     "test:animation": "node --require ./tests/background-browser.cjs tests/animation-browser.cjs",
     "prepare:art": "node --require ./tests/background-browser.cjs tests/prepare-art.cjs",
@@ -32,7 +32,8 @@
     "test:fullscreen": "node --require ./tests/background-browser.cjs tests/fullscreen-browser.cjs",
     "test:party": "node --require ./tests/background-browser.cjs tests/party-browser.cjs",
     "test:bricks": "node --require ./tests/background-browser.cjs tests/bricks-browser.cjs",
-    "prepare:worlds": "node --require ./tests/background-browser.cjs tests/prepare-generated-worlds.cjs"
+    "generate:art": "node tools/generate-art.mjs",
+    "prepare:generated": "node tools/prepare-generated-art.cjs"
   },
   "dependencies": {
     "three": "^0.180.0"

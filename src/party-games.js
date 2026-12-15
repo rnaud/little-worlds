@@ -326,6 +326,13 @@ export class BubbleRescue extends World {
   draw(p) {
     p.backdrop("bubbles", 0, this.t);
     for (const b of this.platforms) {
+      if (p.hasArt("soap-ledge")) {
+        p.object("soap-ledge", b.x, b.y, {
+          width: Math.round(b.w / 3),
+          height: Math.round(b.h / 3),
+        });
+        continue;
+      }
       p.rect(b.x, b.y, b.w, b.h, "#335d79");
       p.rect(b.x, b.y - b.h / 2 + 3, b.w, 6, "#b3ebdf");
       p.rect(b.x, b.y + b.h / 2 - 3, b.w, 6, "#233a59");
@@ -765,7 +772,11 @@ export class SplashMaze extends World {
           CELL - 3,
           (x + y) % 2 ? "#dfc995" : "#e8d5a5",
         );
-        if (this.walls.has(key)) {
+        if (this.walls.has(key) && p.hasArt("splash-wall"))
+          p.object("splash-wall", at.x, at.y);
+        else if (this.crates.has(key) && p.hasArt("splash-hedge"))
+          p.object("splash-hedge", at.x, at.y);
+        else if (this.walls.has(key)) {
           p.rect(at.x, at.y, 51, 51, "#385b62");
           p.rect(at.x, at.y - 18, 45, 12, "#6f9b87");
           p.rect(at.x, at.y + 18, 45, 9, "#294750");
@@ -777,11 +788,20 @@ export class SplashMaze extends World {
         }
       }
     const gate = center(this.exit.x, this.exit.y);
-    p.rect(gate.x, gate.y, 42, 42, ready ? "#f9dc8d" : "#ae9f7e");
-    p.rect(gate.x, gate.y, 24, 33, ready ? "#638f7d" : "#7b8270");
+    if (p.hasArt("splash-gate"))
+      p.object("splash-gate", gate.x, gate.y, 1, ready ? 1 : 0.55);
+    else {
+      p.rect(gate.x, gate.y, 42, 42, ready ? "#f9dc8d" : "#ae9f7e");
+      p.rect(gate.x, gate.y, 24, 33, ready ? "#638f7d" : "#7b8270");
+    }
     if (ready) p.star(gate.x, gate.y, 9, "#fff1bf");
     for (const f of this.flowers) {
-      const at = center(f.x, f.y);
+      const at = center(f.x, f.y),
+        flower = f.wet ? "flower-wet" : "flower-dry";
+      if (p.hasArt(flower)) {
+        p.object(flower, at.x, at.y - 3);
+        continue;
+      }
       p.rect(at.x, at.y + 9, 30, 18, "#a96456");
       p.rect(at.x, at.y + 3, 36, 6, "#e29f71");
       p.line(at.x, at.y + 3, at.x, at.y - 15, 3, "#397b66");
@@ -796,15 +816,15 @@ export class SplashMaze extends World {
         p.rect(q.x, q.y, 12, 3, color);
         p.rect(q.x, q.y, 3, 12, color);
       }
-      p.circle(
-        at.x,
-        at.y - 3,
-        15 + (b.fuse < 0.6 ? (Math.floor(this.t * 12) % 2) * 3 : 0),
-        "#438bba",
-      );
-      p.circle(at.x - 3, at.y - 6, 9, "#94d7e0");
-      p.rect(at.x - 6, at.y - 9, 6, 6, "#fff0d0");
-      p.rect(at.x, at.y + 15, 6, 3, "#346b98");
+      const pulse = b.fuse < 0.6 ? Math.floor(this.t * 12) % 2 : 0;
+      if (p.hasArt("water-balloon"))
+        p.object("water-balloon", at.x, at.y - 3, 1 + pulse * 0.17);
+      else {
+        p.circle(at.x, at.y - 3, 15 + pulse * 3, "#438bba");
+        p.circle(at.x - 3, at.y - 6, 9, "#94d7e0");
+        p.rect(at.x - 6, at.y - 9, 6, 6, "#fff0d0");
+        p.rect(at.x, at.y + 15, 6, 3, "#346b98");
+      }
       const ticks = Math.ceil((b.fuse / (this.gentle ? 2.8 : 2.2)) * 3);
       for (let n = 0; n < 3; n++)
         p.rect(
